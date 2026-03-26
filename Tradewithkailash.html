@@ -1,0 +1,864 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Forex Trading With Kailash - Professional Forex Signals</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0f1e 0%, #0c1222 100%);
+            color: #f0f3ff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(18, 24, 38, 0.8);
+            border: 2px solid rgba(240, 185, 11, 0.3);
+            padding: 12px 30px;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #e2e8ff;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(95deg, #f0b90b, #ffcd4a);
+            color: #0a0f1e;
+            border-color: #f0b90b;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            border-color: #f0b90b;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #f0b90b, #ffd966);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .logo p {
+            color: #8e9bb5;
+            margin-top: 8px;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            text-align: center;
+            background: rgba(18, 24, 38, 0.6);
+            padding: 20px 30px;
+            border-radius: 28px;
+            border: 1px solid rgba(240, 185, 11, 0.3);
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            color: #f0b90b;
+        }
+
+        /* Cards */
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .card {
+            background: rgba(18, 24, 38, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            padding: 28px;
+            border: 1px solid rgba(240, 185, 11, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #f0b90b;
+        }
+
+        .card h2 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: #f0b90b;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: #0f1422;
+            border: 1.5px solid #2a2f42;
+            border-radius: 16px;
+            font-size: 1rem;
+            color: #f0f3ff;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #f0b90b;
+        }
+
+        .pref-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .pref-chip {
+            background: #0f1422;
+            border: 1.5px solid #2a2f42;
+            border-radius: 40px;
+            padding: 10px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .pref-chip.selected {
+            background: #f0b90b;
+            color: #0a0f1e;
+            font-weight: 600;
+            border-color: #f0b90b;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(95deg, #f0b90b, #ffcd4a);
+            color: #0a0f1e;
+        }
+
+        .btn-success {
+            background: linear-gradient(95deg, #10b981, #34d399);
+            color: white;
+        }
+
+        .btn-help {
+            background: linear-gradient(95deg, #3b82f6, #60a5fa);
+            color: white;
+        }
+
+        /* QR Code */
+        .qr-container {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 24px;
+            margin: 20px 0;
+        }
+
+        .qr-container img {
+            max-width: 200px;
+            margin: 10px auto;
+        }
+
+        .upi-id {
+            background: #0f1422;
+            padding: 12px;
+            border-radius: 60px;
+            font-family: monospace;
+            font-size: 1rem;
+            text-align: center;
+            margin: 15px 0;
+            color: #f0b90b;
+            word-break: break-all;
+        }
+
+        /* Message */
+        .message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 16px;
+            display: none;
+        }
+
+        .message.success {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            border: 1px solid #10b981;
+            display: block;
+        }
+
+        .message.error {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            border: 1px solid #f87171;
+            display: block;
+        }
+
+        .message.info {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            border: 1px solid #60a5fa;
+            display: block;
+        }
+
+        /* Telegram Links */
+        .telegram-link {
+            display: inline-block;
+            background: #0088cc;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 60px;
+            text-decoration: none;
+            margin-top: 15px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .telegram-link:hover {
+            transform: scale(1.02);
+        }
+
+        .vip-link {
+            background: #8b5cf6;
+        }
+
+        .help-link {
+            background: #3b82f6;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            border-top: 1px solid rgba(240, 185, 11, 0.2);
+            color: #8e9bb5;
+        }
+
+        @media (max-width: 768px) {
+            .pref-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats {
+                gap: 15px;
+            }
+            .nav-tabs {
+                gap: 8px;
+            }
+            .tab-btn {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <h1>📈 Forex Trading With Kailash</h1>
+                <p>India's Most Trusted Forex Signals Provider | 5000+ Happy Traders</p>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat-card"><h3>89%</h3><p>Win Rate</p></div>
+            <div class="stat-card"><h3>5000+</h3><p>Active Traders</p></div>
+            <div class="stat-card"><h3>24/7</h3><p>Support</p></div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab('register')">📝 Register</button>
+            <button class="tab-btn" onclick="switchTab('vip')">⭐ VIP Channel</button>
+            <button class="tab-btn" onclick="switchTab('help')">💬 Help & Support</button>
+        </div>
+
+        <!-- Tab 1: Registration -->
+        <div id="registerTab" class="tab-content active">
+            <div class="main-grid">
+                <div class="card">
+                    <h2>📝 Register Now</h2>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label>👤 Full Name</label>
+                            <input type="text" id="fullName" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>📧 Email Address</label>
+                            <input type="email" id="email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>📱 WhatsApp Number</label>
+                            <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+                        </div>
+                        <div class="form-group">
+                            <label>⭐ What do you need? (Select at least one)</label>
+                            <div class="pref-grid" id="prefGrid">
+                                <div class="pref-chip" data-value="Free Calls">📞 Free Calls</div>
+                                <div class="pref-chip" data-value="Copy Trading">🔄 Copy Trading (₹499/mo)</div>
+                                <div class="pref-chip" data-value="Live Trading">📺 Live Trading</div>
+                                <div class="pref-chip" data-value="Forex Class">📘 Forex Class (₹999)</div>
+                                <div class="pref-chip" data-value="Premium Course">🎓 Premium Course (₹1999)</div>
+                                <div class="pref-chip" data-value="VIP Telegram">⭐ VIP Telegram (₹399/mo)</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <input type="checkbox" id="agreeTerms" style="width: auto; margin-right: 10px;">
+                            <label style="display: inline;">I agree to receive updates on WhatsApp/Telegram</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">🚀 Register & Get Free Access →</button>
+                    </form>
+                    <div id="registerMessage" class="message"></div>
+                    <div style="margin-top: 20px; text-align: center;">
+                        <a href="https://t.me/tradewithkailashh" target="_blank" class="telegram-link">
+                            📢 Join FREE Telegram Channel
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>⭐ What You Get</h2>
+                    <ul style="margin: 20px 0; padding-left: 20px; line-height: 2;">
+                        <li>✅ Daily 3-5 Free Forex Signals</li>
+                        <li>✅ Live Market Analysis</li>
+                        <li>✅ Risk Management Tips</li>
+                        <li>✅ Entry, SL, TP Levels</li>
+                        <li>✅ 1-on-1 Guidance Available</li>
+                    </ul>
+                    <div style="background: rgba(240, 185, 11, 0.1); padding: 15px; border-radius: 20px; margin-top: 20px;">
+                        <p style="color: #f0b90b;">🎯 After registration, you'll get:</p>
+                        <p>✓ Free Telegram Channel Access</p>
+                        <p>✓ Daily Signals on WhatsApp</p>
+                        <p>✓ Special Discounts on VIP</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: VIP Payment -->
+        <div id="vipTab" class="tab-content">
+            <div class="card" style="max-width: 600px; margin: 0 auto;">
+                <h2 style="text-align: center;">⭐ VIP Telegram Channel</h2>
+                <p style="text-align: center; margin-bottom: 15px;">Get premium signals, early entries, and exclusive analysis</p>
+                
+                <div style="text-align: center; margin: 20px 0;">
+                    <div style="font-size: 2.5rem; font-weight: bold; color: #f0b90b;">₹399<span style="font-size: 1rem;">/month</span></div>
+                </div>
+
+                <ul style="margin: 20px 0; padding-left: 20px;">
+                    <li>✅ 5-7 Premium Signals Daily</li>
+                    <li>✅ Early Entry Alerts (Before Market)</li>
+                    <li>✅ Live Market Analysis & News</li>
+                    <li>✅ 1-on-1 VIP Support</li>
+                    <li>✅ 89% Win Rate Guarantee</li>
+                </ul>
+
+                <div class="qr-container">
+                    <p style="color: #0a0f1e; font-weight: bold; margin-bottom: 10px;">Scan & Pay with Any UPI App</p>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=kailashbhardwaj66-2@okicici" alt="UPI QR Code">
+                    <div class="upi-id">
+                        📱 UPI ID: <strong>kailashbhardwaj66-2@okicici</strong>
+                    </div>
+                    <p style="color: #0a0f1e; font-size: 0.8rem;">Scan QR code or copy UPI ID to pay</p>
+                </div>
+
+                <form id="paymentForm">
+                    <div class="form-group">
+                        <label>👤 Your Full Name (as registered)</label>
+                        <input type="text" id="payerName" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>📧 Email Address</label>
+                        <input type="email" id="payerEmail" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>📱 WhatsApp Number</label>
+                        <input type="tel" id="payerPhone" placeholder="+91 98765 43210" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🆔 Transaction ID / UTR Number</label>
+                        <input type="text" id="transactionId" placeholder="Enter transaction ID from your UPI app" required>
+                    </div>
+                    <div class="form-group">
+                        <label>📸 Upload Payment Screenshot</label>
+                        <input type="file" id="paymentScreenshot" accept="image/*" capture="environment" required>
+                    </div>
+                    <button type="submit" class="btn btn-success">✅ Submit Payment & Get VIP Access</button>
+                </form>
+
+                <div id="paymentMessage" class="message"></div>
+                
+                <div style="margin-top: 20px; text-align: center;">
+                    <a href="https://t.me/+QzZqzN24fXAxOWY1" target="_blank" class="telegram-link vip-link">
+                        🔒 Join VIP Channel (After Payment Confirmation)
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Help & Support -->
+        <div id="helpTab" class="tab-content">
+            <div class="main-grid">
+                <div class="card">
+                    <h2>💬 Need Help?</h2>
+                    <p style="margin-bottom: 20px;">Choose how you want to connect with Kailash:</p>
+                    
+                    <div style="margin: 20px 0;">
+                        <a href="https://t.me/Yungshang1" target="_blank" class="telegram-link help-link" style="width: auto; padding: 15px 30px; display: inline-block;">
+                            💬 Message on Telegram
+                        </a>
+                    </div>
+                    
+                    <div style="margin: 30px 0;">
+                        <div style="background: rgba(15, 20, 34, 0.6); padding: 15px; border-radius: 20px; margin-bottom: 15px;">
+                            <h3 style="color: #f0b90b;">📧 Email Support</h3>
+                            <p><a href="mailto:btcuscoinbase@gmail.com" style="color: #f0b90b;">btcuscoinbase@gmail.com</a></p>
+                            <p>Response within 24 hours</p>
+                        </div>
+                        <div style="background: rgba(15, 20, 34, 0.6); padding: 15px; border-radius: 20px;">
+                            <h3 style="color: #f0b90b;">📱 Telegram Support</h3>
+                            <p><a href="https://t.me/Yungshang1" target="_blank" style="color: #f0b90b;">@Yungshang1</a></p>
+                            <p>Quick response for VIP members</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>📝 Quick Support Form</h2>
+                    <form id="supportForm">
+                        <div class="form-group">
+                            <label>👤 Your Name</label>
+                            <input type="text" id="supportName" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>📧 Email Address</label>
+                            <input type="email" id="supportEmail" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>📱 WhatsApp Number</label>
+                            <input type="tel" id="supportPhone" placeholder="+91 98765 43210" required>
+                        </div>
+                        <div class="form-group">
+                            <label>💬 Your Message / Query</label>
+                            <textarea id="supportMessage" rows="4" placeholder="I need help with..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">📨 Send Message</button>
+                    </form>
+                    <div id="supportMessageBox" class="message"></div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 30px;">
+                <h2 style="text-align: center;">📢 Important Links</h2>
+                <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 20px;">
+                    <a href="https://t.me/tradewithkailashh" target="_blank" class="telegram-link">📢 Free Channel</a>
+                    <a href="https://t.me/Yungshang1" target="_blank" class="telegram-link help-link">💬 Contact Kailash</a>
+                    <a href="#" onclick="switchTab('vip'); return false;" class="telegram-link vip-link">⭐ Get VIP</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 Forex Trading With Kailash | Professional Forex Education</p>
+            <p>⚠️ Trading involves risk. Past performance doesn't guarantee future results.</p>
+            <p>📧 Email: btcuscoinbase@gmail.com | 📱 Telegram: @Yungshang1</p>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // CONFIGURATION - YOUR DETAILS
+        // ============================================
+        const BOT_TOKEN = '8653450456:AAER9w6Gjj5IWkyCs1taa01N-DdMFZqxt3E';
+        const YOUR_CHAT_ID = '6253584826';  // Your Telegram Chat ID
+        const YOUR_EMAIL = 'btcuscoinbase@gmail.com';
+        
+        // Preferences Selection
+        let selectedPrefs = [];
+        
+        document.querySelectorAll('.pref-chip').forEach(chip => {
+            chip.addEventListener('click', function() {
+                const value = this.getAttribute('data-value');
+                if (this.classList.contains('selected')) {
+                    this.classList.remove('selected');
+                    selectedPrefs = selectedPrefs.filter(p => p !== value);
+                } else {
+                    this.classList.add('selected');
+                    selectedPrefs.push(value);
+                }
+            });
+        });
+        
+        // Show Message Function
+        function showMessage(elementId, text, type) {
+            const msgDiv = document.getElementById(elementId);
+            msgDiv.textContent = text;
+            msgDiv.className = `message ${type}`;
+            msgDiv.style.display = 'block';
+            setTimeout(() => {
+                msgDiv.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Send to Telegram (NOW WORKING with your Chat ID)
+        async function sendToTelegram(message, photoBase64 = null) {
+            try {
+                if (photoBase64) {
+                    // Send photo with caption
+                    const byteString = atob(photoBase64.split(',')[1]);
+                    const mimeString = photoBase64.split(',')[0].split(':')[1].split(';')[0];
+                    const ab = new ArrayBuffer(byteString.length);
+                    const ia = new Uint8Array(ab);
+                    for (let i = 0; i < byteString.length; i++) {
+                        ia[i] = byteString.charCodeAt(i);
+                    }
+                    const blob = new Blob([ab], { type: mimeString });
+                    
+                    const formData = new FormData();
+                    formData.append('chat_id', YOUR_CHAT_ID);
+                    formData.append('photo', blob, 'screenshot.jpg');
+                    formData.append('caption', message);
+                    formData.append('parse_mode', 'Markdown');
+                    
+                    const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
+                        method: 'POST',
+                        body: formData
+                    });
+                    const data = await response.json();
+                    return data.ok;
+                } else {
+                    // Send text message
+                    const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            chat_id: YOUR_CHAT_ID,
+                            text: message,
+                            parse_mode: 'Markdown'
+                        })
+                    });
+                    const data = await response.json();
+                    return data.ok;
+                }
+            } catch (error) {
+                console.error('Telegram error:', error);
+                return false;
+            }
+        }
+        
+        // Send Email via FormSubmit
+        async function sendEmail(data, type) {
+            const formData = new FormData();
+            formData.append('name', data.name);
+            formData.append('email', data.email);
+            formData.append('phone', data.phone);
+            
+            if (type === 'registration') {
+                formData.append('preferences', data.preferences);
+                formData.append('_subject', `🔥 NEW REGISTRATION: ${data.name} wants to join Forex Trading`);
+            } else if (type === 'payment') {
+                formData.append('transactionId', data.transactionId);
+                formData.append('amount', '₹399');
+                formData.append('_subject', `💰 VIP PAYMENT: ${data.name} paid ₹399 for VIP Channel`);
+            } else if (type === 'support') {
+                formData.append('message', data.message);
+                formData.append('_subject', `💬 SUPPORT QUERY: ${data.name} needs help`);
+            }
+            
+            formData.append('_replyto', data.email);
+            formData.append('_to', YOUR_EMAIL);
+            formData.append('_template', 'table');
+            
+            try {
+                const response = await fetch('https://formsubmit.co/ajax/btcuscoinbase@gmail.com', {
+                    method: 'POST',
+                    body: formData
+                });
+                return response.ok;
+            } catch (error) {
+                console.error('Email error:', error);
+                return false;
+            }
+        }
+        
+        // Tab Switching
+        window.switchTab = function(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            event.target.classList.add('active');
+        };
+        
+        // ============================================
+        // REGISTRATION FORM
+        // ============================================
+        const registerForm = document.getElementById('registerForm');
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const agree = document.getElementById('agreeTerms').checked;
+            
+            if (!name || !email || !phone) {
+                showMessage('registerMessage', '❌ Please fill all fields', 'error');
+                return;
+            }
+            
+            if (selectedPrefs.length === 0) {
+                showMessage('registerMessage', '⭐ Please select at least one service', 'error');
+                return;
+            }
+            
+            if (!agree) {
+                showMessage('registerMessage', '⚠️ Please agree to receive updates', 'error');
+                return;
+            }
+            
+            const emailPattern = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                showMessage('registerMessage', '📧 Please enter a valid email', 'error');
+                return;
+            }
+            
+            if (phone.length < 8) {
+                showMessage('registerMessage', '📱 Please enter a valid mobile number', 'error');
+                return;
+            }
+            
+            const registrationData = {
+                name: name,
+                email: email,
+                phone: phone,
+                preferences: selectedPrefs.join(', ')
+            };
+            
+            // Telegram Message
+            const telegramMsg = `🔔 *NEW REGISTRATION* 🔔\n\n👤 *Name:* ${name}\n📧 *Email:* ${email}\n📱 *Phone:* ${phone}\n⭐ *Interested:* ${selectedPrefs.join(', ')}\n🕐 *Time:* ${new Date().toLocaleString('en-IN', {timeZone: 'Asia/Kolkata'})}\n\n📢 *Free Channel:* https://t.me/tradewithkailashh\n💬 *Reply to contact this user*`;
+            
+            // Send to Telegram
+            const telegramSent = await sendToTelegram(telegramMsg);
+            
+            // Send to Email
+            const emailSent = await sendEmail(registrationData, 'registration');
+            
+            // Save to LocalStorage
+            let leads = JSON.parse(localStorage.getItem('forex_kailash_leads') || '[]');
+            leads.push({...registrationData, timestamp: new Date().toISOString()});
+            localStorage.setItem('forex_kailash_leads', JSON.stringify(leads));
+            
+            if (telegramSent || emailSent) {
+                showMessage('registerMessage', `✅ Welcome ${name}! Your details sent to Kailash on Telegram & Email. Join free channel now!`, 'success');
+            } else {
+                showMessage('registerMessage', `✅ Welcome ${name}! Your registration is saved. Kailash will contact you soon.`, 'success');
+            }
+            
+            // Reset form
+            document.getElementById('fullName').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('agreeTerms').checked = false;
+            document.querySelectorAll('.pref-chip').forEach(c => c.classList.remove('selected'));
+            selectedPrefs = [];
+            
+            // Open free channel
+            setTimeout(() => {
+                window.open('https://t.me/tradewithkailashh', '_blank');
+            }, 1500);
+        });
+        
+        // ============================================
+        // PAYMENT FORM
+        // ============================================
+        const paymentForm = document.getElementById('paymentForm');
+        paymentForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('payerName').value.trim();
+            const email = document.getElementById('payerEmail').value.trim();
+            const phone = document.getElementById('payerPhone').value.trim();
+            const transactionId = document.getElementById('transactionId').value.trim();
+            const screenshot = document.getElementById('paymentScreenshot').files[0];
+            
+            if (!name || !email || !phone || !transactionId) {
+                showMessage('paymentMessage', '❌ Please fill all fields', 'error');
+                return;
+            }
+            
+            if (!screenshot) {
+                showMessage('paymentMessage', '📸 Please upload payment screenshot', 'error');
+                return;
+            }
+            
+            const paymentData = {
+                name: name,
+                email: email,
+                phone: phone,
+                transactionId: transactionId,
+                amount: '₹399'
+            };
+            
+            const paymentMsg = `💰 *VIP PAYMENT RECEIVED* 💰\n\n👤 *Name:* ${name}\n📧 *Email:* ${email}\n📱 *Phone:* ${phone}\n💰 *Amount:* ₹399 (VIP Telegram Channel)\n🆔 *Transaction ID:* ${transactionId}\n🕐 *Time:* ${new Date().toLocaleString('en-IN', {timeZone: 'Asia/Kolkata'})}\n\n⚠️ *ACTION REQUIRED:* \n1️⃣ Verify payment in bank account\n2️⃣ After verification, send confirmation to user\n3️⃣ Share VIP link: https://t.me/+QzZqzN24fXAxOWY1\n\n✅ *Reply to this message with "CONFIRMED" after verification*`;
+            
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                const photoBase64 = e.target.result;
+                
+                // Send to Telegram with screenshot
+                const telegramSent = await sendToTelegram(paymentMsg, photoBase64);
+                
+                // Send to Email
+                const emailSent = await sendEmail(paymentData, 'payment');
+                
+                // Save to LocalStorage
+                let payments = JSON.parse(localStorage.getItem('forex_payments') || '[]');
+                payments.push({...paymentData, timestamp: new Date().toISOString()});
+                localStorage.setItem('forex_payments', JSON.stringify(payments));
+                
+                if (telegramSent || emailSent) {
+                    showMessage('paymentMessage', '✅ Payment submitted! Kailash will verify and add you to VIP channel within 30 minutes. Check your email for confirmation.', 'success');
+                } else {
+                    showMessage('paymentMessage', '✅ Payment recorded! Kailash will verify and contact you soon.', 'success');
+                }
+                
+                paymentForm.reset();
+            };
+            reader.readAsDataURL(screenshot);
+        });
+        
+        // ============================================
+        // SUPPORT FORM
+        // ============================================
+        const supportForm = document.getElementById('supportForm');
+        supportForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('supportName').value.trim();
+            const email = document.getElementById('supportEmail').value.trim();
+            const phone = document.getElementById('supportPhone').value.trim();
+            const message = document.getElementById('supportMessage').value.trim();
+            
+            if (!name || !email || !phone) {
+                showMessage('supportMessageBox', '❌ Please fill name, email and phone', 'error');
+                return;
+            }
+            
+            const supportData = {
+                name: name,
+                email: email,
+                phone: phone,
+                message: message || 'No message provided'
+            };
+            
+            const supportMsg = `💬 *SUPPORT QUERY* 💬\n\n👤 *Name:* ${name}\n📧 *Email:* ${email}\n📱 *Phone:* ${phone}\n💭 *Message:* ${message || 'No message'}\n🕐 *Time:* ${new Date().toLocaleString('en-IN', {timeZone: 'Asia/Kolkata'})}\n\n✅ *Reply to this message to respond*`;
+            
+            // Send to Telegram
+            const telegramSent = await sendToTelegram(supportMsg);
+            
+            // Send to Email
+            const emailSent = await sendEmail(supportData, 'support');
+            
+            if (telegramSent || emailSent) {
+                showMessage('supportMessageBox', '✅ Message sent! Kailash will respond within 24 hours.', 'success');
+            } else {
+                showMessage('supportMessageBox', '✅ Message recorded! Kailash will contact you soon.', 'success');
+            }
+            
+            supportForm.reset();
+        });
+        
+        // Console confirmation
+        console.log('🔥 Forex Trading System Ready!');
+        console.log('✅ Bot Token: 8653450456:AAER9w6Gjj5IWkyCs1taa01N-DdMFZqxt3E');
+        console.log('✅ Your Chat ID: 6253584826');
+        console.log('✅ Email: btcuscoinbase@gmail.com');
+        console.log('');
+        console.log('📱 TEST: Open Telegram and check @Yungshang1');
+        console.log('💰 When users register/pay, you will get notifications here!');
+    </script>
+</body>
+</html>
